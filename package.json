@@ -1,0 +1,44 @@
+{
+  "name": "slack-mcp-bot",
+  "version": "1.0.0",
+  "description": "Slack Bot with MCP integration for active channel monitoring",
+  "main": "dist/bundle.js",
+  "type": "module",
+  "scripts": {
+    "build": "webpack --config webpack.config.mjs --mode production",
+    "build:dev": "webpack --config webpack.config.mjs --mode development",
+    "start": "npm run build && node dist/bundle.js",
+    "start:dev": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "dev:webpack": "webpack --mode development --watch",
+    "test": "jest",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "slack",
+    "bot",
+    "mcp",
+    "channel-monitoring",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "@slack/bolt": "^3.17.1",
+    "@slack/web-api": "^6.13.0",
+    "dotenv": "^16.3.1",
+    "openai": "^5.15.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.8",
+    "@types/node": "^20.19.11",
+    "jest": "^29.7.0",
+    "ts-loader": "^9.5.1",
+    "tsx": "^4.6.0",
+    "typescript": "^5.3.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-node-externals": "^3.0.0"
+  }
+}
